@@ -1,0 +1,20 @@
+{
+  "name": "@miras/frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite --host localhost --port 5173 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-arabic": "^5",
+    "lucide-react": "^0.540.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^7"
+  }
+}

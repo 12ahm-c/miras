@@ -1,0 +1,8 @@
+.role-line{display:flex;align-items:center;gap:7px;color:#597184;font-size:14px;margin:3px 0 8px}
+.role-line svg{width:16px;color:#087d77}
+.decision-field{display:grid;gap:7px;font-size:14px;font-weight:650}
+.decision-field label{cursor:pointer}
+.topbar .logo{margin-inline-start:0}
+.character-card{min-height:154px}
+.avatar{width:72px;height:72px}
+.avatar .avatar-illustration{width:72px;height:72px}

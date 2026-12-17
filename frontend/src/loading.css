@@ -1,0 +1,71 @@
+.session-loading-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #e8f3f1;
+  color-scheme: dark;
+  background: #07151e;
+}
+
+.session-loading-shell .topbar {
+  color: #e9f4f1;
+  background: #0a1d27;
+  border-color: #1a3944;
+  box-shadow: 0 8px 28px #0003;
+}
+
+.session-loading-shell .topbar .logo { color: #f0f8f7; }
+.session-loading-shell .topbar .logo svg { fill: #15cbb8; }
+.session-loading-shell .topbar .tab { color: #58d8c9; border-color: #35c8b7; }
+.session-loading-shell .topbar .history,
+.session-loading-shell .topbar .leave,
+.session-loading-shell .topbar .user { color: #c1d6d3; }
+.session-loading-shell .topbar .leave { border-color: #34515a; background: #102832; }
+.session-loading-shell .session-content { color: #e8f3f1; }
+.session-loading-shell .breadcrumb { color: #8eaaa8; }
+.session-loading-shell .breadcrumb svg { color: #50d2c2; }
+
+.catalog-shell .empty-state,
+.mission-shell .empty-state,
+.decision-shell .empty-state,
+.review-shell .empty-state,
+.result-shell .empty-state,
+.session-loading-shell .empty-state {
+  min-height: 150px;
+  margin-block: 18px;
+  padding: 24px;
+  border: 1px solid #294750;
+  border-radius: 16px;
+  color: #a9c2bf;
+  background: linear-gradient(145deg, #102b35, #0b202a);
+  box-shadow: 0 14px 34px #0002;
+}
+
+.catalog-shell .empty-state h1,
+.catalog-shell .empty-state h2,
+.mission-shell .empty-state h1,
+.mission-shell .empty-state h2,
+.decision-shell .empty-state h1,
+.decision-shell .empty-state h2,
+.review-shell .empty-state h1,
+.review-shell .empty-state h2,
+.result-shell .empty-state h1,
+.result-shell .empty-state h2,
+.session-loading-shell .empty-state h1,
+.session-loading-shell .empty-state h2 { color: #eaf6f3; }
+
+.catalog-shell .empty-state > svg,
+.mission-shell .empty-state > svg,
+.decision-shell .empty-state > svg,
+.review-shell .empty-state > svg,
+.result-shell .empty-state > svg,
+.session-loading-shell .empty-state > svg { color: #54d9c9; }
+
+.catalog-shell .empty-state .spinner,
+.mission-shell .empty-state .spinner,
+.decision-shell .empty-state .spinner,
+.review-shell .empty-state .spinner,
+.result-shell .empty-state .spinner,
+.session-loading-shell .empty-state .spinner {
+  border-color: #25484f;
+  border-top-color: #4ad9c8;
+}

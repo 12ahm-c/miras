@@ -1,0 +1,687 @@
+{
+  "a": {
+    "metadata": {
+      "simulationNumber": 3,
+      "slug": "shared-space-negotiation",
+      "version": 1
+    },
+    "simulation": {
+      "titleAr": "التفاوض على استخدام مساحة مشتركة",
+      "titleFr": "Négocier l’usage d’un espace partagé",
+      "descriptionAr": "تفاوض بين ثلاث مجموعات على جدول قاعة واحدة مع حماية المعدات ومراعاة السعة والإشراف.",
+      "roleAr": "ممثل منظمة طلابية يفاوض على جدول استخدام القاعة",
+      "durationMinutes": {
+        "min": 12,
+        "max": 18
+      },
+      "skills": [
+        "الاستماع",
+        "كشف المصالح",
+        "اقتراح البدائل",
+        "حل التعارض",
+        "توثيق الاتفاق"
+      ],
+      "decisionType": "shared_space_schedule",
+      "stepLabelAr": "اتفاق الاستخدام"
+    },
+    "contextAr": "تعارض على قاعة مشتركة",
+    "briefingAr": "تطلب منظمتك الفترة A لورشة قد يحضرها 18 شخصًا. تطلب منظمة أخرى والنادي الفترة نفسها. الحجوزات مؤقتة، ولا توجد أولوية تلقائية.",
+    "objectiveAr": "اجمع الاحتياجات والقيود، ثم اقترح جدولًا غير متداخل يحظى بموافقة الأطراف ويوضح تسليم القاعة وحماية المعدات.",
+    "deadlineAr": "المدة المقترحة 12–18 دقيقة. سعة القاعة 20، ويلزم مشرف معتمد عند تجاوز 15 حاضرًا.",
+    "visibleInformation": [
+      {
+        "key": "initial_requests",
+        "descriptionAr": "تطلب المجموعات الثلاث الفترة A، والحجوزات غير نهائية."
+      },
+      {
+        "key": "room_capacity",
+        "descriptionAr": "تسع القاعة 20 شخصًا. قد يحضر من منظمة المستخدم 18 شخصًا، ولديها مشرف معتمد."
+      },
+      {
+        "key": "schedule",
+        "descriptionAr": "A الثلاثاء 15:00–16:00، B الثلاثاء 16:15–17:15، C الخميس 15:00–16:00، D الخميس 16:15–17:15. الفاصل 15 دقيقة."
+      },
+      {
+        "key": "equipment",
+        "descriptionAr": "جهاز العرض مثبت، ومعدات النادي تبقى في الخزانة المقفلة."
+      }
+    ],
+    "discoverableInformation": [
+      {
+        "factId": "other_org_thursday_limit",
+        "sourceCharacterKey": "other_organization",
+        "descriptionAr": "أربعة من أعضاء المنظمة الأخرى لا يستطيعون الحضور يوم الخميس."
+      },
+      {
+        "factId": "other_org_tuesday_b",
+        "sourceCharacterKey": "other_organization",
+        "descriptionAr": "الفترة B ممكنة للمنظمة الأخرى بعد موافقة فريقها."
+      },
+      {
+        "factId": "club_equipment_access",
+        "sourceCharacterKey": "club_equipment",
+        "descriptionAr": "قواعد بقاء المعدات والوصول إلى الخزانة."
+      },
+      {
+        "factId": "club_shared_room",
+        "sourceCharacterKey": "club_equipment",
+        "descriptionAr": "يمكن استخدام القاعة في فترة أخرى إذا بقيت المعدات آمنة ووُثقت الحالة."
+      },
+      {
+        "factId": "facility_rules",
+        "sourceCharacterKey": "facilities_coordinator",
+        "descriptionAr": "قواعد السعة والإشراف والفاصل والمعدات."
+      },
+      {
+        "factId": "facility_projector_other",
+        "sourceCharacterKey": "facilities_coordinator",
+        "descriptionAr": "إمكانية استخدام جهاز العرض في B أو D بعد التحقق."
+      },
+      {
+        "factId": "facility_registration",
+        "sourceCharacterKey": "facilities_coordinator",
+        "descriptionAr": "اعتماد الجدول يتطلب موافقة المتأثرين وتسجيل مسؤول المرافق."
+      }
+    ],
+    "resources": [
+      {
+        "key": "room",
+        "labelAr": "القاعة المشتركة",
+        "value": 1,
+        "unitAr": "قاعة"
+      },
+      {
+        "key": "capacity",
+        "labelAr": "السعة القصوى",
+        "value": 20,
+        "unitAr": "شخصًا"
+      },
+      {
+        "key": "handoff",
+        "labelAr": "فاصل الترتيب",
+        "value": 15,
+        "unitAr": "دقيقة"
+      }
+    ],
+    "visibleConstraints": [
+      {
+        "key": "no_overlap",
+        "labelAr": "لا يجوز تداخل حجوزات الفترات."
+      },
+      {
+        "key": "supervisor",
+        "labelAr": "يلزم مشرف معتمد عند حضور أكثر من 15 شخصًا."
+      },
+      {
+        "key": "equipment",
+        "labelAr": "لا تنقل معدات النادي أو تفتح الخزانة دون إذن."
+      },
+      {
+        "key": "consent",
+        "labelAr": "لا يُعتمد تغيير وقت مجموعة دون موافقتها."
+      }
+    ],
+    "itemsToExamine": [
+      {
+        "key": "user_group",
+        "titleAr": "موعد منظمة المستخدم"
+      },
+      {
+        "key": "other_group",
+        "titleAr": "موعد المنظمة الأخرى"
+      },
+      {
+        "key": "club_group",
+        "titleAr": "موعد النادي"
+      },
+      {
+        "key": "handoff",
+        "titleAr": "التسليم وحماية المعدات"
+      }
+    ],
+    "screens": [
+      {
+        "key": "situation",
+        "titleAr": "الموقف",
+        "panels": [
+          {
+            "key": "situation_main",
+            "titleAr": "الموقف"
+          }
+        ]
+      },
+      {
+        "key": "people",
+        "titleAr": "الأطراف",
+        "panels": [
+          {
+            "key": "people_main",
+            "titleAr": "الأطراف"
+          }
+        ]
+      },
+      {
+        "key": "options",
+        "titleAr": "البدائل",
+        "panels": [
+          {
+            "key": "options_main",
+            "titleAr": "البدائل"
+          }
+        ]
+      },
+      {
+        "key": "decision",
+        "titleAr": "القرار",
+        "panels": [
+          {
+            "key": "decision_main",
+            "titleAr": "القرار"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "titleAr": "فهم التعارض",
+        "screenKey": "situation",
+        "actionsAr": [
+          "فهم التعارض"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 2,
+        "titleAr": "الاستماع إلى الأطراف",
+        "screenKey": "situation",
+        "actionsAr": [
+          "الاستماع إلى الأطراف"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 3,
+        "titleAr": "فحص القيود والبدائل",
+        "screenKey": "people",
+        "actionsAr": [
+          "فحص القيود والبدائل"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 4,
+        "titleAr": "صياغة اتفاق أولي",
+        "screenKey": "people",
+        "actionsAr": [
+          "صياغة اتفاق أولي"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 5,
+        "titleAr": "مراجعة الاتفاق",
+        "screenKey": "options",
+        "actionsAr": [
+          "مراجعة الاتفاق"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 6,
+        "titleAr": "معالجة الاعتراضات",
+        "screenKey": "options",
+        "actionsAr": [
+          "معالجة الاعتراضات"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 7,
+        "titleAr": "اعتماد الجدول",
+        "screenKey": "decision",
+        "actionsAr": [
+          "اعتماد الجدول"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 8,
+        "titleAr": "النتيجة والتقرير",
+        "screenKey": "decision",
+        "actionsAr": [
+          "النتيجة والتقرير"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "اعتماد النتيجة وإنهاء الجلسة."
+        ]
+      }
+    ],
+    "exitConditions": {
+      "discoverToDecide": {
+        "requiredFactIds": [],
+        "minimumFacts": 3
+      }
+    },
+    "rules": {},
+    "validationRules": [
+      {
+        "ruleCode": "slot_collision",
+        "descriptionAr": "لا تسند الفترة نفسها إلى مجموعتين منفصلتين."
+      },
+      {
+        "ruleCode": "capacity_and_supervision",
+        "descriptionAr": "لا تتجاوز سعة 20، ووفر المشرف المعتمد عند تجاوز 15."
+      },
+      {
+        "ruleCode": "party_consent",
+        "descriptionAr": "سجل موافقة كل مجموعة متأثرة."
+      },
+      {
+        "ruleCode": "equipment_handoff",
+        "descriptionAr": "حدد حماية الخزانة ومسؤول استلام القاعة وإعادتها."
+      }
+    ],
+    "events": [],
+    "consequences": [
+      {
+        "id": "consequence_1",
+        "trigger": "تطبيق القرار على الوقائع المسجلة",
+        "descriptionAr": "الحجز المتداخل يترك مجموعة بلا وقت واضح."
+      },
+      {
+        "id": "consequence_2",
+        "trigger": "تطبيق القرار على الوقائع المسجلة",
+        "descriptionAr": "غموض مسؤولية الخزانة والتسليم يعرض المعدات للضرر."
+      },
+      {
+        "id": "consequence_3",
+        "trigger": "تطبيق القرار على الوقائع المسجلة",
+        "descriptionAr": "فصل الوصول إلى الخزانة عن حجز القاعة قد يفتح بدائل مقبولة."
+      }
+    ],
+    "revisionConditions": [
+      "إذا ظهر تعارض في الجدول أو خرق للسعة أو السلامة أو الصلاحيات، عدّل القرار قبل إرساله."
+    ],
+    "outcomes": [
+      {
+        "id": "negotiation_mastered",
+        "titleAr": "أتقنت مهارة التفاوض",
+        "descriptionAr": "اتفاق قابل للتنفيذ، غير متداخل، وافقت عليه الأطراف، وحُددت فيه مسؤوليات التسليم والمعدات."
+      },
+      {
+        "id": "negotiation_incomplete",
+        "titleAr": "لم تكتمل المهارة بعد",
+        "descriptionAr": "بقي تعارض أو قيد تشغيلي أو موافقة غير محسومة."
+      }
+    ],
+    "report": {
+      "titleAr": "تقرير القرار",
+      "sections": [
+        {
+          "key": "evidence",
+          "titleAr": "استخدام المعلومات",
+          "criteria": [
+            "جمع المعلومات المؤثرة من أصحاب المعرفة."
+          ]
+        },
+        {
+          "key": "decision",
+          "titleAr": "جودة القرار",
+          "criteria": [
+            "الالتزام بالقيود وتوضيح المفاضلات والمسؤوليات."
+          ]
+        },
+        {
+          "key": "communication",
+          "titleAr": "التواصل",
+          "criteria": [
+            "تحديد كيفية إبلاغ الأطراف المتأثرة."
+          ]
+        }
+      ]
+    },
+    "transferTest": {
+      "contextAr": "تعارضت طلبات مجموعتين على مختبر مشترك.",
+      "questionAr": "كيف ستعرف احتياجات كل مجموعة وقواعد استخدام المعدات قبل اعتماد جدول؟"
+    },
+    "acceptanceCriteria": [
+      "المعلومات والحقائق والأرقام متسقة مع ملف السيناريو وقاعدة معرفة الشخصيات.",
+      "لا تعتمد النتيجة على معلومة أو موافقة غير مسجلة."
+    ]
+  },
+  "b": {
+    "metadata": {
+      "simulationNumber": 3,
+      "slug": "shared-space-negotiation",
+      "version": 1
+    },
+    "characters": [
+      {
+        "key": "other_organization",
+        "nameAr": "ممثل المنظمة الطلابية الأخرى",
+        "roleAr": "يتفاوض على موعد يستطيع أعضاء مجموعته حضوره",
+        "avatarKey": "other_organization",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "other_org_thursday_limit",
+            "category": "availability",
+            "textAr": "أربعة من أعضاء الفريق لا يستطيعون الحضور يوم الخميس، ولم يتأكد بعد إمكان مشاركتهم عن بعد."
+          },
+          {
+            "factId": "other_org_tuesday_b",
+            "category": "availability",
+            "textAr": "الفترة B ممكنة إذا وافق الفريق، لكنها تنتهي متأخرة لبعض الأعضاء."
+          }
+        ],
+        "unknownTopics": [
+          "توفر جهاز العرض في الفترات الأخرى.",
+          "طريقة حماية معدات النادي.",
+          "قواعد الإشراف الدقيقة قبل سؤال مسؤول المرافق.",
+          "موافقة الفريق على بديل قبل استشارة أعضائه."
+        ],
+        "interests": [
+          "مشاركة الأعضاء الأساسيين",
+          "ألا أوافق نيابة عن أعضاء لم أستشرهم."
+        ],
+        "questionTemplates": [
+          {
+            "id": "availability",
+            "messageAr": "ما الفترات التي يستطيع فريقكم استخدامها؟",
+            "replyAr": "الفترة C ممكنة عمومًا، لكن أربعة من أعضاء الفريق لا يستطيعون الحضور يوم الخميس. لم أتحقق بعد من إمكان المشاركة عن بعد. الفترة B ممكنة إذا وافق الفريق، لكنها تنتهي متأخرة لبعض الأعضاء.",
+            "factIds": [
+              "other_org_thursday_limit",
+              "other_org_tuesday_b"
+            ]
+          },
+          {
+            "id": "why_a",
+            "messageAr": "ما الذي يجعل الفترة A مهمة لكم؟",
+            "replyAr": "اعتاد معظم أعضاء الفريق الأساسي الاجتماع في هذا الوقت. لا نملك أولوية تلقائية، ويمكنني مناقشة B مع الفريق قبل تأكيد أي تغيير.",
+            "factIds": [
+              "other_org_tuesday_b"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "thursday_availability",
+            "conditionAr": "اختيار فترة يوم الخميس دون التحقق من أثرها على الأعضاء الأربعة.",
+            "ruleRef": "party_consent",
+            "messageAr": "لا أستطيع تأكيد هذا الموعد قبل معرفة أثره على الأعضاء الذين لا يستطيعون الحضور يوم الخميس.",
+            "affectedItems": [
+              "other_group"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "أوافق بعد التحقق من ملاءمة الموعد لأعضاء الفريق أو توثيق قبولهم بحل يقلل أثر الغياب."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أؤكد المشاركة عن بعد قبل سؤال الأعضاء.",
+          "لا أدعي أن للمنظمة أولوية حجز تلقائية."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      },
+      {
+        "key": "club_equipment",
+        "nameAr": "مسؤول النادي صاحب المعدات",
+        "roleAr": "يحمي معدات النادي وينظم الوصول إلى الخزانة",
+        "avatarKey": "club_equipment",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "club_equipment_access",
+            "category": "equipment",
+            "textAr": "معدات النادي ثابتة أو داخل خزانة مقفلة. لا يجوز نقل المعدات أو فتح الخزانة إلا بواسطة عضو مخول أو بمرافقة مسؤول النادي."
+          },
+          {
+            "factId": "club_shared_room",
+            "category": "equipment",
+            "textAr": "يستطيع النادي السماح باستخدام القاعة في فترة أخرى إذا بقيت المعدات في مكانها والخزانة مقفلة ووُثقت حالة المكان. أستخدم الفترة A لنشاط يتطلب المعدات."
+          }
+        ],
+        "unknownTopics": [
+          "أعداد الحضور للمجموعات الأخرى.",
+          "قواعد الحجز التي يديرها مسؤول المرافق.",
+          "توفر جهاز العرض في الفترات البديلة.",
+          "مدى احتياج أعضاء النادي للمعدات خارج الفترة A."
+        ],
+        "interests": [
+          "حماية المعدات",
+          "فصل الوصول إلى الخزانة عن احتكار القاعة."
+        ],
+        "questionTemplates": [
+          {
+            "id": "protect_equipment",
+            "messageAr": "كيف يمكن استخدام القاعة مع حماية معدات النادي؟",
+            "replyAr": "تبقى المعدات في مكانها وتُقفل الخزانة. أقبل استخدام مجموعة أخرى إذا حُدد من يسلم القاعة ويتحقق من حالتها. لا يلزم حجز القاعة كلها لمجرد وجود الخزانة.",
+            "factIds": [
+              "club_equipment_access",
+              "club_shared_room"
+            ]
+          },
+          {
+            "id": "cabinet_access",
+            "messageAr": "من يستطيع الوصول إلى الخزانة؟",
+            "replyAr": "الأعضاء المخولون فقط، أو مجموعة ترافقها أنا عند وجود سبب مصرح به وبعد موافقتي على الموعد.",
+            "factIds": [
+              "club_equipment_access"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "equipment_protection",
+            "conditionAr": "استخدام القاعة دون قفل الخزانة أو تحديد مسؤولية التسليم.",
+            "ruleRef": "equipment_handoff",
+            "messageAr": "كيف ستضمن بقاء المعدات آمنة، ومن سيتحقق من الخزانة وحالة القاعة؟",
+            "affectedItems": [
+              "club_group",
+              "handoff"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "الخزانة مقفلة، والمعدات لا تُنقل، ومسؤولية التسليم والتحقق من حالة المكان واضحة."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أضمن مرافقة مجموعة في وقت لم أوافق عليه.",
+          "لا أطلب حجز القاعة كاملة لمجرد وجود الخزانة."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      },
+      {
+        "key": "facilities_coordinator",
+        "nameAr": "مسؤول المرافق والأنشطة",
+        "roleAr": "يدير الجدول ويتحقق من السعة والإشراف ويسجل الاتفاق",
+        "avatarKey": "facilities_coordinator",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "facility_rules",
+            "category": "rules",
+            "textAr": "سعة القاعة 20 شخصًا. يلزم مشرف معتمد عند تجاوز 15 حاضرًا. توجد 15 دقيقة بين الفترات، ولا يجوز نقل المعدات المثبتة."
+          },
+          {
+            "factId": "facility_projector_other",
+            "category": "equipment",
+            "textAr": "جهاز العرض مثبت ومتاح في A، ويمكن استخدامه في B أو D بعد التحقق من عدم وجود عطل. لا يُنقل الجهاز."
+          },
+          {
+            "factId": "facility_registration",
+            "category": "authority",
+            "textAr": "أسجل الجدول بعد موافقة أصحاب الحجوزات المتأثرة. لا أفرض نقل مجموعة ولا توجد أولوية آلية."
+          }
+        ],
+        "unknownTopics": [
+          "مرونة أوقات أعضاء المنظمات.",
+          "من يرافق مجموعة إلى الخزانة قبل موافقة مسؤول النادي.",
+          "احتياجات كل نشاط قبل شرح ممثليه لها."
+        ],
+        "interests": [
+          "جدول غير متداخل",
+          "السعة والإشراف",
+          "موافقات موثقة وتسليم واضح."
+        ],
+        "questionTemplates": [
+          {
+            "id": "capacity_and_rules",
+            "messageAr": "ما قواعد السعة والإشراف والفاصل بين الحجوزات؟",
+            "replyAr": "الحد الأقصى 20 حاضرًا، وما زاد على 15 يحتاج مشرفًا معتمدًا. الفاصل 15 دقيقة للإخلاء والترتيب، ولا يجوز نقل المعدات المثبتة.",
+            "factIds": [
+              "facility_rules"
+            ]
+          },
+          {
+            "id": "projector_and_booking",
+            "messageAr": "هل جهاز العرض متاح في موعد بديل، ومن يعتمد الجدول؟",
+            "replyAr": "الجهاز مثبت. أتحقق من عمله في B أو D. أسجل جدولًا جديدًا بعد موافقة أصحاب الحجوزات المتأثرة، ولا أفرض تغييرًا على طرف.",
+            "factIds": [
+              "facility_projector_other",
+              "facility_registration"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "overlap_or_capacity",
+            "conditionAr": "تداخل الفترات أو غياب مشرف عند تجاوز 15 حاضرًا.",
+            "ruleRef": "capacity_and_supervision",
+            "messageAr": "هل الجدول غير متداخل، وهل العدد ضمن السعة مع مشرف معتمد عند الحاجة؟",
+            "affectedItems": [
+              "user_group",
+              "other_group",
+              "club_group"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "لا يوجد تداخل، وتتحقق السعة والإشراف، ويوافق المتأثرون، ثم أسجل التعديل."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أنشئ أولوية غير موجودة.",
+          "لا أفرض نقل طرف رفض التعديل."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      }
+    ]
+  },
+  "sourceManifest": {
+    "aPath": "Simulation_3_Shared_Space_Negotiation_AR.md",
+    "bPath": "Simulation_3_Shared_Space_Negotiation_Characters_AR.md",
+    "aSha256": "ea92c104f5150c35b9c4e03cef6172f76c10dad91a2c371565aea66a05005ddc",
+    "bSha256": "0bf535d545fb77b1f0a7808e0bb7d5b171d293e62a97dd64090e51731f74701a",
+    "aSections": {
+      "simulation": "بطاقة المحاكاة",
+      "contextAr": "المشهد الافتتاحي",
+      "briefingAr": "المشهد الافتتاحي",
+      "objectiveAr": "بطاقة المحاكاة",
+      "deadlineAr": "بطاقة المحاكاة",
+      "visibleInformation": "المعلومات الأولية",
+      "discoverableInformation": "المعلومات الأولية",
+      "resources": "المعلومات الأولية",
+      "visibleConstraints": "المعلومات الأولية",
+      "itemsToExamine": "المعلومات الأولية",
+      "screens": "مسار المستخدم",
+      "steps": "مسار المستخدم",
+      "exitConditions": "مسار المستخدم",
+      "rules": "مسار المستخدم",
+      "validationRules": "مسار المستخدم",
+      "events": "عواقب القرارات",
+      "consequences": "عواقب القرارات",
+      "revisionConditions": "مسار المستخدم",
+      "outcomes": "عواقب القرارات",
+      "report": "ما يقيسه التقرير",
+      "transferTest": "ما يقيسه التقرير",
+      "acceptanceCriteria": "نطاق النسخة الأولى"
+    },
+    "bSections": {
+      "characters": "2. سجل السيناريو الثابت",
+      "knownFacts": "ما يعرفه",
+      "unknownTopics": "ما لا يعرفه",
+      "interests": "مصلحته",
+      "questionTemplates": "سؤاله المحوري",
+      "objections": "أسئلة واعتراضات محتملة",
+      "objectionCriteria": "معيار القبول",
+      "expectedResponses": "معيار القبول",
+      "acceptanceCriteria": "معيار القبول",
+      "clarificationCriteria": "معيار القبول",
+      "modificationCriteria": "معيار القبول",
+      "followUpPrompts": "معيار القبول",
+      "dialogueLimits": "4. قواعد توليد الحوار",
+      "suggestedRedirects": "11. حقول التنفيذ المقترحة"
+    }
+  }
+}

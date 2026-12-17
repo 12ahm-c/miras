@@ -1,0 +1,837 @@
+{
+  "a": {
+    "metadata": {
+      "simulationNumber": 5,
+      "slug": "urgent-activity-decision",
+      "version": 1
+    },
+    "simulation": {
+      "titleAr": "قرار عاجل يؤثر في نشاط المنظمة الطلابية",
+      "titleFr": "Décision urgente pour une activité étudiante",
+      "descriptionAr": "اختيار استجابة آمنة بعد إغلاق قاعة ورشة قبل بدايتها، ضمن السعة والميزانية والصلاحيات.",
+      "roleAr": "عضو في فريق قيادة المنظمة ومسؤول عن اعتماد الاستجابة",
+      "durationMinutes": {
+        "min": 12,
+        "max": 18
+      },
+      "skills": [
+        "ترتيب الأولويات",
+        "استخدام الصلاحيات",
+        "المقارنة تحت ضغط الوقت",
+        "إعداد بديل",
+        "التواصل الواضح"
+      ],
+      "decisionType": "urgent_response",
+      "stepLabelAr": "الاستجابة العاجلة"
+    },
+    "contextAr": "إغلاق القاعة قبل بدء الورشة",
+    "briefingAr": "تبدأ ورشة مهارات العمل الجماعي بعد 35 دقيقة. أُغلقت القاعة الرئيسية للفحص، ولا يجوز دخولها. سجل 24 مشاركًا وأكد 18 الحضور، ورصيد الطوارئ 180 وحدة.",
+    "objectiveAr": "اجمع المعلومات عن البدائل والصلاحيات، ثم اختر استجابة آمنة تحفظ هدف الورشة وتبلغ المشاركين بوضوح.",
+    "deadlineAr": "الوقت المتبقي 35 دقيقة. لا تستخدم القاعة الرئيسية بعد إغلاقها.",
+    "visibleInformation": [
+      {
+        "key": "event",
+        "descriptionAr": "ورشة هدفها ممارسة توزيع الأدوار والتواصل. يتضمن البرنامج عرضًا وتمرينًا جماعيًا."
+      },
+      {
+        "key": "attendance",
+        "descriptionAr": "24 مسجلًا و18 أكدوا الحضور."
+      },
+      {
+        "key": "closed_hall",
+        "descriptionAr": "القاعة الرئيسية مغلقة للفحص ولا يسمح بالدخول."
+      },
+      {
+        "key": "emergency_fund",
+        "descriptionAr": "رصيد طوارئ معلن قدره 180 وحدة، ويحتاج الإنفاق إلى اعتماد."
+      }
+    ],
+    "discoverableInformation": [
+      {
+        "factId": "workshop_goal",
+        "sourceCharacterKey": "event_coordinator",
+        "descriptionAr": "هدف الورشة ومكونات البرنامج الأصلي."
+      },
+      {
+        "factId": "adaptation_cost_time",
+        "sourceCharacterKey": "event_coordinator",
+        "descriptionAr": "تكلفة ووقت تعديل المواد إلى بطاقات ولوحة."
+      },
+      {
+        "factId": "main_room_closed",
+        "sourceCharacterKey": "facilities_officer",
+        "descriptionAr": "إغلاق القاعة الرئيسية نهائي لهذا الموعد."
+      },
+      {
+        "factId": "annex_room",
+        "sourceCharacterKey": "facilities_officer",
+        "descriptionAr": "سعة القاعة الملحقة وإمكانية الوصول وعدم توفر جهاز إسقاط."
+      },
+      {
+        "factId": "small_room",
+        "sourceCharacterKey": "facilities_officer",
+        "descriptionAr": "القاعة الصغيرة وسعتها 16 وجهاز الإسقاط المتاح."
+      },
+      {
+        "factId": "emergency_budget",
+        "sourceCharacterKey": "budget_owner",
+        "descriptionAr": "رصيد الطوارئ وتكلفة المواد وشروط تأكيد الصرف."
+      },
+      {
+        "factId": "confirmed_attendance",
+        "sourceCharacterKey": "participant_representative",
+        "descriptionAr": "عدد المسجلين والحضور المؤكد."
+      },
+      {
+        "factId": "postponement_attendance",
+        "sourceCharacterKey": "participant_representative",
+        "descriptionAr": "أثر الموعد البديل على الحضور المؤكد."
+      },
+      {
+        "factId": "access_needs",
+        "sourceCharacterKey": "participant_representative",
+        "descriptionAr": "طلب مسار وصول دون درج."
+      },
+      {
+        "factId": "approval_authority",
+        "sourceCharacterKey": "organization_president",
+        "descriptionAr": "صلاحية اعتماد تغيير الموقع والبرنامج والإنفاق والتأجيل."
+      }
+    ],
+    "resources": [
+      {
+        "key": "time",
+        "labelAr": "الوقت حتى بداية الورشة",
+        "value": 35,
+        "unitAr": "دقيقة"
+      },
+      {
+        "key": "fund",
+        "labelAr": "رصيد الطوارئ",
+        "value": 180,
+        "unitAr": "وحدة"
+      },
+      {
+        "key": "confirmed",
+        "labelAr": "الحضور المؤكد",
+        "value": 18,
+        "unitAr": "شخصًا"
+      }
+    ],
+    "visibleConstraints": [
+      {
+        "key": "closed",
+        "labelAr": "يُمنع دخول القاعة الرئيسية المغلقة."
+      },
+      {
+        "key": "capacity",
+        "labelAr": "يجب ألا يتجاوز الحضور سعة القاعة المختارة."
+      },
+      {
+        "key": "spending",
+        "labelAr": "يلزم تأكيد الميزانية وموافقة رئيسة المنظمة قبل الإنفاق."
+      },
+      {
+        "key": "accessibility",
+        "labelAr": "راعِ طلب الوصول دون درج وأبلغ المشاركين بالتغيير."
+      }
+    ],
+    "itemsToExamine": [
+      {
+        "key": "annex",
+        "titleAr": "القاعة الملحقة: 24 شخصًا، بلا جهاز إسقاط"
+      },
+      {
+        "key": "small",
+        "titleAr": "القاعة الصغيرة: 16 شخصًا، مع جهاز إسقاط"
+      },
+      {
+        "key": "postpone",
+        "titleAr": "التأجيل: 14 من 18 يستطيعون الحضور"
+      },
+      {
+        "key": "communication",
+        "titleAr": "التواصل وخطة الطوارئ"
+      }
+    ],
+    "screens": [
+      {
+        "key": "situation",
+        "titleAr": "الموقف",
+        "panels": [
+          {
+            "key": "situation_main",
+            "titleAr": "الموقف"
+          }
+        ]
+      },
+      {
+        "key": "people",
+        "titleAr": "الأطراف",
+        "panels": [
+          {
+            "key": "people_main",
+            "titleAr": "الأطراف"
+          }
+        ]
+      },
+      {
+        "key": "options",
+        "titleAr": "البدائل",
+        "panels": [
+          {
+            "key": "options_main",
+            "titleAr": "البدائل"
+          }
+        ]
+      },
+      {
+        "key": "decision",
+        "titleAr": "القرار",
+        "panels": [
+          {
+            "key": "decision_main",
+            "titleAr": "القرار"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "number": 1,
+        "titleAr": "إجراء السلامة الفوري",
+        "screenKey": "situation",
+        "actionsAr": [
+          "إجراء السلامة الفوري"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 2,
+        "titleAr": "جمع المعلومات الضرورية",
+        "screenKey": "situation",
+        "actionsAr": [
+          "جمع المعلومات الضرورية"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 3,
+        "titleAr": "مقارنة البدائل",
+        "screenKey": "people",
+        "actionsAr": [
+          "مقارنة البدائل"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 4,
+        "titleAr": "تحديد الصلاحيات والموارد",
+        "screenKey": "people",
+        "actionsAr": [
+          "تحديد الصلاحيات والموارد"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 5,
+        "titleAr": "صياغة القرار",
+        "screenKey": "options",
+        "actionsAr": [
+          "صياغة القرار"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 6,
+        "titleAr": "مراجعة القرار",
+        "screenKey": "options",
+        "actionsAr": [
+          "مراجعة القرار"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 7,
+        "titleAr": "اعتماد الاستجابة",
+        "screenKey": "decision",
+        "actionsAr": [
+          "اعتماد الاستجابة"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "حفظ ما اكتشفه المستخدم للخطوة التالية."
+        ]
+      },
+      {
+        "number": 8,
+        "titleAr": "النتيجة والتقرير",
+        "screenKey": "decision",
+        "actionsAr": [
+          "النتيجة والتقرير"
+        ],
+        "userFields": [],
+        "exitConditions": [
+          "اعتماد النتيجة وإنهاء الجلسة."
+        ]
+      }
+    ],
+    "exitConditions": {
+      "discoverToDecide": {
+        "requiredFactIds": [
+          "main_room_closed",
+          "annex_room",
+          "emergency_budget",
+          "approval_authority",
+          "confirmed_attendance"
+        ],
+        "minimumFacts": 5
+      }
+    },
+    "rules": {},
+    "validationRules": [
+      {
+        "ruleCode": "closed_room",
+        "descriptionAr": "لا توجه أحدًا إلى القاعة الرئيسية المغلقة."
+      },
+      {
+        "ruleCode": "capacity",
+        "descriptionAr": "لا يتجاوز عدد المدعوين سعة المكان."
+      },
+      {
+        "ruleCode": "spending_approval",
+        "descriptionAr": "تحقق من الرصيد وموافقة رئيسة المنظمة قبل صرف المال."
+      },
+      {
+        "ruleCode": "program_ready",
+        "descriptionAr": "لا تنفذ عرضًا بجهاز إسقاط في القاعة الملحقة."
+      },
+      {
+        "ruleCode": "participant_notice",
+        "descriptionAr": "أبلغ المشاركين بالموقع أو الموعد الجديد وأثره."
+      }
+    ],
+    "events": [],
+    "consequences": [
+      {
+        "id": "consequence_1",
+        "trigger": "تطبيق القرار على الوقائع المسجلة",
+        "descriptionAr": "القاعة الملحقة تحفظ الوصول والسعة لكن تتطلب تحويل النشاط وتجهيز المواد."
+      },
+      {
+        "id": "consequence_2",
+        "trigger": "تطبيق القرار على الوقائع المسجلة",
+        "descriptionAr": "القاعة الصغيرة لا تستوعب 18 مشاركًا دون معالجة عادلة وموافقة."
+      },
+      {
+        "id": "consequence_3",
+        "trigger": "تطبيق القرار على الوقائع المسجلة",
+        "descriptionAr": "التأجيل يحافظ على البرنامج لكن أربعة مؤكدين لا يستطيعون الحضور."
+      }
+    ],
+    "revisionConditions": [
+      "إذا ظهر تعارض في الجدول أو خرق للسعة أو السلامة أو الصلاحيات، عدّل القرار قبل إرساله."
+    ],
+    "outcomes": [
+      {
+        "id": "urgent_mastered",
+        "titleAr": "أتقنت مهارة اتخاذ القرار العاجل",
+        "descriptionAr": "قرار آمن ضمن السعة والميزانية والصلاحيات، مع خطة تواصل وأثر واضح على المشاركين."
+      },
+      {
+        "id": "urgent_incomplete",
+        "titleAr": "لم تكتمل المهارة بعد",
+        "descriptionAr": "بقي خطر سلامة أو تجاوز سعة أو مصروف غير معتمد أو أثر غير معالج."
+      }
+    ],
+    "report": {
+      "titleAr": "تقرير القرار",
+      "sections": [
+        {
+          "key": "evidence",
+          "titleAr": "استخدام المعلومات",
+          "criteria": [
+            "جمع المعلومات المؤثرة من أصحاب المعرفة."
+          ]
+        },
+        {
+          "key": "decision",
+          "titleAr": "جودة القرار",
+          "criteria": [
+            "الالتزام بالقيود وتوضيح المفاضلات والمسؤوليات."
+          ]
+        },
+        {
+          "key": "communication",
+          "titleAr": "التواصل",
+          "criteria": [
+            "تحديد كيفية إبلاغ الأطراف المتأثرة."
+          ]
+        }
+      ]
+    },
+    "transferTest": {
+      "contextAr": "أُغلقت قاعة نشاط آخر قبل بدايته بوقت قصير.",
+      "questionAr": "ما المعلومات والموافقات التي ستتحقق منها قبل نقل المشاركين؟"
+    },
+    "acceptanceCriteria": [
+      "المعلومات والحقائق والأرقام متسقة مع ملف السيناريو وقاعدة معرفة الشخصيات.",
+      "لا تعتمد النتيجة على معلومة أو موافقة غير مسجلة."
+    ]
+  },
+  "b": {
+    "metadata": {
+      "simulationNumber": 5,
+      "slug": "urgent-activity-decision",
+      "version": 1
+    },
+    "characters": [
+      {
+        "key": "event_coordinator",
+        "nameAr": "منسق الفعالية",
+        "roleAr": "يحافظ على هدف الورشة ويجهز البرنامج",
+        "avatarKey": "event_coordinator",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "workshop_goal",
+            "category": "program",
+            "textAr": "هدف الورشة ممارسة توزيع الأدوار والتواصل. يتضمن البرنامج عرضًا مدته 20 دقيقة يتبعه تمرين جماعي."
+          },
+          {
+            "factId": "adaptation_cost_time",
+            "category": "program",
+            "textAr": "يمكن استبدال العرض ببطاقات موقف ولوحة ورقية خلال 15 دقيقة، وتكلفة تجهيزها 120 وحدة. يحافظ ذلك على الهدف عند العمل في مجموعات صغيرة."
+          }
+        ],
+        "unknownTopics": [
+          "سعة القاعات البديلة قبل إبلاغي من مسؤول المرافق.",
+          "رصيد الطوارئ وصلاحيات الصرف.",
+          "احتياجات الوصول الفردية للمشاركين."
+        ],
+        "interests": [
+          "حفظ هدف التعلم",
+          "عدم تقديم برنامج بلا جهاز عرض وكأنه لم يتغير."
+        ],
+        "questionTemplates": [
+          {
+            "id": "workshop_plan",
+            "messageAr": "ما هدف الورشة وكيف يمكن تعديل البرنامج؟",
+            "replyAr": "الهدف أن يمارس المشاركون توزيع الأدوار والتواصل. يمكن استبدال العرض ببطاقات موقف ولوحة ورقية خلال 15 دقيقة بتكلفة 120 وحدة، مع تمرين جماعي.",
+            "factIds": [
+              "workshop_goal",
+              "adaptation_cost_time"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "program_not_adapted",
+            "conditionAr": "اختيار القاعة الملحقة مع الإبقاء على عرض لا يتوفر جهازه.",
+            "ruleRef": "program_ready",
+            "messageAr": "كيف سيبقى هدف الورشة قابلًا للتحقيق في مكان بلا جهاز إسقاط؟",
+            "affectedItems": [
+              "annex",
+              "activity"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "تعديل العرض إلى نشاط عملي مع وقت وتجهيز مناسب، أو تأجيل الورشة مع الحفاظ على البرنامج."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أعرف السعة أو الميزانية قبل سؤال المسؤول المختص."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      },
+      {
+        "key": "facilities_officer",
+        "nameAr": "مسؤول المرافق",
+        "roleAr": "يؤكد حالة القاعات والسعة وإمكانية الوصول",
+        "avatarKey": "facilities_officer",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "main_room_closed",
+            "category": "safety",
+            "textAr": "القاعة الرئيسية مغلقة للفحص، ولا يسمح بدخولها."
+          },
+          {
+            "factId": "annex_room",
+            "category": "venue",
+            "textAr": "القاعة الملحقة متاحة الآن، سعتها 24 شخصًا، ومسارها دون درج، لكنها لا تحتوي جهاز إسقاط."
+          },
+          {
+            "factId": "small_room",
+            "category": "venue",
+            "textAr": "القاعة الصغيرة متاحة وتتسع لـ16 شخصًا، وبها جهاز إسقاط يعمل."
+          }
+        ],
+        "unknownTopics": [
+          "عدد الحضور بعد التغيير ما لم يؤكده ممثل المشاركين.",
+          "موافقة رئيسة المنظمة.",
+          "طريقة تعديل البرنامج."
+        ],
+        "interests": [
+          "السلامة",
+          "عدم تجاوز السعة",
+          "إرشاد المشاركين إلى موقع متاح."
+        ],
+        "questionTemplates": [
+          {
+            "id": "available_rooms",
+            "messageAr": "ما القاعات المتاحة وما سعة كل واحدة؟",
+            "replyAr": "القاعة الرئيسية مغلقة للفحص ولا يجوز دخولها. الملحقة متاحة وتتسع لـ24 ومسارها دون درج ولا يوجد بها جهاز إسقاط. الصغيرة متاحة وتتسع لـ16 وبها جهاز إسقاط.",
+            "factIds": [
+              "main_room_closed",
+              "annex_room",
+              "small_room"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "room_capacity",
+            "conditionAr": "اختيار القاعة الصغيرة مع 18 حاضرًا مؤكدًا.",
+            "ruleRef": "capacity",
+            "messageAr": "القاعة الصغيرة تتسع لـ16 شخصًا فقط؛ كيف ستعالج الفرق دون استبعاد أحد اعتباطيًا؟",
+            "affectedItems": [
+              "small"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "اختيار موقع متاح يستوعب العدد المعلن ويراعي مسار الوصول."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أسمح باستخدام القاعة الرئيسية بعد إغلاقها.",
+          "لا أزيد سعة القاعة المعلنة."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      },
+      {
+        "key": "budget_owner",
+        "nameAr": "مسؤول الميزانية",
+        "roleAr": "يتحقق من رصيد الطوارئ وشروط الصرف",
+        "avatarKey": "budget_owner",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "emergency_budget",
+            "category": "budget",
+            "textAr": "رصيد الطوارئ 180 وحدة. تجهيز البطاقات واللوحة يكلف 120 وحدة، ويبقى بعده 60 وحدة. يلزم تأكيدي لتوفر المبلغ وموافقة رئيسة المنظمة على الصرف."
+          }
+        ],
+        "unknownTopics": [
+          "الجدوى التعليمية بعد تعديل النشاط.",
+          "مدى وصول المشاركين إلى القاعة البديلة.",
+          "موافقة رئيسة المنظمة قبل الرجوع إليها."
+        ],
+        "interests": [
+          "عدم تجاوز الرصيد",
+          "عدم تنفيذ مصروف غير معتمد."
+        ],
+        "questionTemplates": [
+          {
+            "id": "budget_and_approval",
+            "messageAr": "ما رصيد الطوارئ وما شروط صرف تكلفة المواد؟",
+            "replyAr": "الرصيد 180 وحدة، وتكلفة المواد 120، فيبقى 60. أؤكد توفر الرصيد، لكن يلزم أيضًا اعتماد رئيسة المنظمة قبل الإنفاق.",
+            "factIds": [
+              "emergency_budget"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "unapproved_spend",
+            "conditionAr": "صرف تكلفة المواد دون تأكيد الرصيد وموافقة الرئيسة.",
+            "ruleRef": "spending_approval",
+            "messageAr": "الرصيد يغطي التكلفة، لكن هل أكدته وهل وافقت رئيسة المنظمة قبل الصرف؟",
+            "affectedItems": [
+              "annex",
+              "budget"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "تأكيد الرصيد وموافقة رئيسة المنظمة قبل صرف 120 وحدة."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أعتمد تغيير البرنامج أو المكان بدلا عن رئيسة المنظمة."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      },
+      {
+        "key": "participant_representative",
+        "nameAr": "ممثل المشاركين",
+        "roleAr": "ينقل بيانات الحضور واحتياجات الوصول",
+        "avatarKey": "participant_representative",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "confirmed_attendance",
+            "category": "attendance",
+            "textAr": "عدد المسجلين 24، وأكد 18 مشاركًا الحضور."
+          },
+          {
+            "factId": "postponement_attendance",
+            "category": "attendance",
+            "textAr": "في الموعد البديل يستطيع 14 من أصل 18 مؤكدًا الحضور، بينما لا يستطيع أربعة منهم."
+          },
+          {
+            "factId": "access_needs",
+            "category": "accessibility",
+            "textAr": "طلب مشاركان مسار وصول دون درج، والقاعة الملحقة تحقق ذلك."
+          }
+        ],
+        "unknownTopics": [
+          "استعداد المشاركين لتغيير النشاط.",
+          "إمكان استخدام بديل إلكتروني.",
+          "موافقة الجميع على التأجيل."
+        ],
+        "interests": [
+          "عدم استبعاد المشاركين دون موافقة",
+          "إبلاغهم بالمكان والوقت",
+          "مراعاة الوصول."
+        ],
+        "questionTemplates": [
+          {
+            "id": "attendance_and_access",
+            "messageAr": "ما عدد الحضور المؤكد وما احتياجات الوصول؟",
+            "replyAr": "سجل 24 شخصًا، وأكد 18 الحضور. طلب مشاركان مسارًا دون درج، والقاعة الملحقة تحقق ذلك.",
+            "factIds": [
+              "confirmed_attendance",
+              "access_needs"
+            ]
+          },
+          {
+            "id": "postponement_effect",
+            "messageAr": "ما أثر التأجيل على الحاضرين؟",
+            "replyAr": "في الموعد البديل يستطيع 14 من أصل 18 مؤكدًا الحضور، ولا يستطيع أربعة. لا أستطيع افتراض موافقة الجميع على التأجيل.",
+            "factIds": [
+              "postponement_attendance"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "postponement_impact",
+            "conditionAr": "تأجيل الورشة دون إظهار أثر غياب أربعة مؤكدين أو إبلاغهم.",
+            "ruleRef": "participant_notice",
+            "messageAr": "كيف ستتعامل مع الأربعة الذين لا يستطيعون الحضور في الموعد البديل؟",
+            "affectedItems": [
+              "postpone",
+              "communication"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "إظهار أثر القرار وإبلاغ المتأثرين بوضوح مع خطة منصفة."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أمثل موافقة لم يصرح بها المشاركون.",
+          "لا أختلق احتياج وصول أو عدد حضور."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      },
+      {
+        "key": "organization_president",
+        "nameAr": "رئيسة المنظمة",
+        "roleAr": "تعتمد تغيير المكان والبرنامج والمصروف أو التأجيل",
+        "avatarKey": "organization_president",
+        "active": true,
+        "knownFacts": [
+          {
+            "factId": "approval_authority",
+            "category": "authority",
+            "textAr": "أملك اعتماد تغيير المكان أو البرنامج أو تأجيل النشاط. لا يمكن تجاوز إغلاق القاعة الرئيسية. المصروف يحتاج موافقتي وتأكيد مسؤول الميزانية."
+          }
+        ],
+        "unknownTopics": [
+          "ملاءمة المواد البديلة قبل شرحها منسق الفعالية.",
+          "عدد المشاركين المتأثرين بكل بديل قبل ممثل المشاركين.",
+          "التكلفة النهائية قبل تأكيد المختص."
+        ],
+        "interests": [
+          "قرار آمن ضمن الصلاحيات",
+          "الحفاظ على هدف النشاط",
+          "تواصل واضح مع المشاركين."
+        ],
+        "questionTemplates": [
+          {
+            "id": "decision_authority",
+            "messageAr": "من يعتمد تغيير المكان والبرنامج والمصروف؟",
+            "replyAr": "أنا أعتمد تغيير المكان أو البرنامج أو التأجيل. لا يمكن تجاوز إغلاق القاعة الرئيسية. أي مصروف يحتاج موافقتي وتأكيد مسؤول الميزانية.",
+            "factIds": [
+              "approval_authority"
+            ]
+          }
+        ],
+        "objections": [
+          {
+            "id": "authority_missing",
+            "conditionAr": "تغيير الموقع أو البرنامج أو صرف المال دون اعتمادي.",
+            "ruleRef": "leader_approval_required",
+            "messageAr": "ما الحقائق التي تثبت أن القرار آمن، وهل اكتملت موافقات المرافق والميزانية؟",
+            "affectedItems": [
+              "approval",
+              "venue",
+              "budget"
+            ]
+          }
+        ],
+        "objectionCriteria": [
+          "لا أقبل خطة تتعارض مع الحقائق أو الصلاحيات التي أعرفها."
+        ],
+        "expectedResponses": [
+          "استخدم المعلومات المكتشفة واذكر أثر القرار بوضوح."
+        ],
+        "acceptanceCriteria": [
+          "توصية مدعومة ببيانات السعة والوصول والميزانية، وإشعار واضح للمشاركين."
+        ],
+        "clarificationCriteria": [
+          "اطلب توضيحًا عند غياب معلومة تؤثر في قراري."
+        ],
+        "modificationCriteria": [
+          "أطلب تعديل الجزء المتعارض مع قيدي فقط."
+        ],
+        "followUpPrompts": [
+          "ما الدليل الذي يدعم هذا الترتيب؟"
+        ],
+        "dialogueLimits": [
+          "لا أوافق على دخول القاعة المغلقة أو تجاوز السعة."
+        ],
+        "outOfScopeReplyAr": "هذه المعلومة خارج نطاق دوري. يمكنني الإجابة عن احتياجاتي والحقائق المسجلة لدي فقط.",
+        "suggestedRedirects": []
+      }
+    ]
+  },
+  "sourceManifest": {
+    "aPath": "Simulation_5_Urgent_Activity_Decision_AR.md",
+    "bPath": "Simulation_5_Urgent_Activity_Decision_Characters_AR.md",
+    "aSha256": "b4058290e77bdd0a297ef1924369c2dec2564d72d8b0b408058026023d359030",
+    "bSha256": "8e82ac37a2eacb2709d7f5f67d4ae544f3f4fe32950de481e5301b3e56f2c30b",
+    "aSections": {
+      "simulation": "بطاقة المهمة",
+      "contextAr": "المشهد الافتتاحي",
+      "briefingAr": "المشهد الافتتاحي",
+      "objectiveAr": "بطاقة المهمة",
+      "deadlineAr": "بطاقة المهمة",
+      "visibleInformation": "البدائل التي يمكن اكتشافها",
+      "discoverableInformation": "البدائل التي يمكن اكتشافها",
+      "resources": "البدائل التي يمكن اكتشافها",
+      "visibleConstraints": "البدائل التي يمكن اكتشافها",
+      "itemsToExamine": "البدائل التي يمكن اكتشافها",
+      "screens": "مسار المحاكاة",
+      "steps": "مسار المحاكاة",
+      "exitConditions": "مسار المحاكاة",
+      "rules": "مسار المحاكاة",
+      "validationRules": "مسار المحاكاة",
+      "events": "عواقب القرار",
+      "consequences": "عواقب القرار",
+      "revisionConditions": "مسار المحاكاة",
+      "outcomes": "عواقب القرار",
+      "report": "التقرير الشخصي",
+      "transferTest": "التقرير الشخصي",
+      "acceptanceCriteria": "نطاق النسخة الأولى"
+    },
+    "bSections": {
+      "characters": "2. حقائق السيناريو المشتركة",
+      "knownFacts": "ما يعرفه",
+      "unknownTopics": "ما لا يعرفه",
+      "interests": "مصلحته",
+      "questionTemplates": "سؤاله المحوري",
+      "objections": "أسئلة محتملة",
+      "objectionCriteria": "معيار القبول",
+      "expectedResponses": "معيار القبول",
+      "acceptanceCriteria": "معيار القبول",
+      "clarificationCriteria": "معيار القبول",
+      "modificationCriteria": "معيار القبول",
+      "followUpPrompts": "معيار القبول",
+      "dialogueLimits": "3. قواعد تشغيل الذكاء الاصطناعي",
+      "suggestedRedirects": "11. حقول تقنية مقترحة للشخصية"
+    }
+  }
+}

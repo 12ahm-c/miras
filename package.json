@@ -1,0 +1,25 @@
+{
+  "name": "miras",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "tsx --test backend/test/*.test.ts",
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "browser": "tsx tests/browser.ts",
+    "browser:phase23": "tsx tests/phase23-browser.ts",
+    "browser:scenarios": "node tests/scenarios-browser-smoke.mjs",
+    "api:scenarios": "node tests/scenarios-smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "concurrently": "^9",
+    "playwright-core": "^1.55",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "prettier": "^3"
+  }
+}

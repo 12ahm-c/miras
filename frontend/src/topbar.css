@@ -1,0 +1,29 @@
+.catalog-shell .topbar .language-toggle,
+.catalog-shell .topbar .account-logout,
+.mission-shell .topbar .language-toggle,
+.mission-shell .topbar .account-logout,
+.decision-shell .topbar .language-toggle,
+.decision-shell .topbar .account-logout,
+.review-shell .topbar .language-toggle,
+.review-shell .topbar .account-logout,
+.result-shell .topbar .language-toggle,
+.result-shell .topbar .account-logout {
+  border-color: #b9e6e32c;
+  background: #0d252e;
+  color: #d2e7e5;
+}
+
+.catalog-shell .topbar .language-toggle:hover,
+.catalog-shell .topbar .account-logout:hover,
+.mission-shell .topbar .language-toggle:hover,
+.mission-shell .topbar .account-logout:hover,
+.decision-shell .topbar .language-toggle:hover,
+.decision-shell .topbar .account-logout:hover,
+.review-shell .topbar .language-toggle:hover,
+.review-shell .topbar .account-logout:hover,
+.result-shell .topbar .language-toggle:hover,
+.result-shell .topbar .account-logout:hover {
+  border-color: #19cbb9;
+  background: #12333a;
+  color: #65ead9;
+}

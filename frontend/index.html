@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>MIRAS | Simulations</title>
+    <style>
+      html, body, #root { min-height: 100%; margin: 0; }
+      html { background: #fffdfa; }
+      html.simulation-boot, html.simulation-boot body, html.simulation-boot #root { min-height: 100vh; background: #07151e; color: #e8f3f1; }
+      .miras-boot { display: none; }
+      html.simulation-boot .miras-boot { display: grid; min-height: 100vh; place-items: center; }
+      .miras-boot-mark { width: 34px; height: 34px; border: 2px solid #21434a; border-top-color: #42d3c3; border-radius: 50%; animation: miras-boot-spin .8s linear infinite; }
+      @keyframes miras-boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .miras-boot-mark { animation-duration: 2s; } }
+    </style>
+    <script>
+      const simulationPath = /^\/simulations(?:\/[\w-]+\/(?:discover|decide|review|result))?\/?$/.test(location.pathname)
+        || /^\/sessions\/[a-f\d]{24}$/i.test(location.pathname);
+      if (simulationPath) document.documentElement.classList.add("simulation-boot");
+    </script>
+  </head>
+  <body>
+    <div id="root"><div class="miras-boot" aria-hidden="true"><span class="miras-boot-mark"></span></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"مِراس — الصفحة الرئيسية"},{"path":"/login","title":"تسجيل الدخول"},{"path":"/register","title":"إنشاء حساب"},{"path":"/simulations","title":"المحاكاة ومعاينات المجلس"},{"path":"/sessions/:sessionId","title":"جلسة مِراس"},{"path":"/simulations/:slug/:step","title":"مرحلة المحاكاة"}]}
