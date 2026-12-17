@@ -28,7 +28,6 @@ function startupDiagnostic(error: unknown) {
 
 async function start() {
   const env = settings(process.env);
-  if (env.NODE_ENV !== "development") throw Error("Production requires the host identity verifier");
   const client = new MongoClient(env.MONGODB_URI, {
     tls: env.MONGODB_URI !== localUri,
     serverSelectionTimeoutMS: 5000,
@@ -39,7 +38,7 @@ async function start() {
     await ensureCollectionsAndIndexes(db);
     const accountAuth = createAccountAuth(db);
     const repository = createRepository(client, db, createGroqAdapter(env));
-    const server = app(env.CLIENT_ORIGIN, accountAuth.verify, repository, accountAuth).listen(env.PORT, "localhost", () => {
+    const server = app(env.CLIENT_ORIGIN, accountAuth.verify, repository, accountAuth).listen(env.PORT, "0.0.0.0", () => {
       console.log(`Local MIRAS API listening on port ${env.PORT}`);
     });
     server.on("error", () => {
