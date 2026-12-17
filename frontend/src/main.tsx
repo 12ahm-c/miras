@@ -1296,7 +1296,7 @@ function SimulationApp() {
   const step = session?.session.currentStep;
   const previewMode = import.meta.env.DEV ? new URLSearchParams(location.search).get("preview") : null;
 
-  useEffect(() => { document.documentElement.classList.remove("simulation-boot"); }, []);
+  useEffect(() => { document.documentElement.classList.remove("miras-booting", "simulation-boot"); }, []);
 
   function changeLanguage(value: Language) { setLanguage(value); setLanguageState(value); }
 
@@ -1423,7 +1423,7 @@ function SimulationApp() {
     if (route === "/") return <WelcomePage navigate={navigate} language={language} onLanguageChange={changeLanguage}/>;
     return <AccountPage mode={route === "/register" ? "register" : "login"} navigate={navigate} onAuthenticated={commitAuthentication} language={language} onLanguageChange={changeLanguage}/>;
   }
-  return <div className={`app-shell${route === "/simulations" && !id ? " catalog-shell" : ""}${id && !session ? " session-loading-shell" : ""}${id && session?.session.currentStep === "discover" ? " mission-shell" : ""}${id && session?.session.currentStep === "decide" ? " decision-shell" : ""}${(id && session?.session.currentStep === "review") || (!id && previewMode === "review") ? " review-shell" : ""}${(id && session?.session.currentStep === "result") || (!id && previewMode === "result") ? " result-shell" : ""}`} dir={language === "ar" ? "rtl" : "ltr"} lang={language}>
+  return <div className={`app-shell${(route === "/" || route === "/simulations") && !id && !isPreview ? " catalog-shell" : ""}${id && !session ? " session-loading-shell" : ""}${id && session?.session.currentStep === "discover" ? " mission-shell" : ""}${id && session?.session.currentStep === "decide" ? " decision-shell" : ""}${(id && session?.session.currentStep === "review") || (!id && previewMode === "review") ? " review-shell" : ""}${(id && session?.session.currentStep === "result") || (!id && previewMode === "result") ? " result-shell" : ""}`} dir={language === "ar" ? "rtl" : "ltr"} lang={language}>
     <Header userName={user?.name ?? ""} active={active || previewMode === "review" || previewMode === "result"} leave={leave} signOut={identity ? signOut : undefined} language={language} onLanguageChange={changeLanguage}/>
     {!id && (previewMode === "review" || previewMode === "result") ? <main className="session-content wrap">
       <div className="breadcrumb"><Compass/>{t("معاينة تصميمية")}<ChevronLeft/>{previewMode === "review" ? t("مراجعة الخطة") : t("القرار النهائي")}</div>
